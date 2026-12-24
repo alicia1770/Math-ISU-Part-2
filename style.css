@@ -1,8 +1,28 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Balsamiq+Sans&display=swap");
 
+/*For the whole thing*/
 body {
     font-family: "Balsamiq Sans", sans-serif;
     background-color: rgba(220, 255, 223, 0.483);
     color: rgb(82, 95, 82);
+}
+
+/*Confirm button*/
+.calculatebutton {
+    color: rgb(82, 95, 82);
+    background-color: rgba(220, 255, 223, 0.483);
+    padding: 12px 40px;
+    font-family: "Balsamiq Sans", sans-serif;
+    border-color: rgb(82, 95, 82);
+    border-radius: 8px;
+    
+}
+/*Confirm button animation*/
+.calculatebutton:hover{
+    background-color: rgba(205, 228, 207, 0.483);
+}
+
+.calculatebutton:active{
+    transform: scale(0.98);
 }
