@@ -1,60 +1,53 @@
+function startcalculate() {
+    const input = document.getElementById("inputdata").value.trim();
+    const results = {
+        mean: document.getElementById("mean"),
+        median: document.getElementById("median"),
+        mode: document.getElementById("mode"),
+        range: document.getElementById("range")
+    };
 
-function startcalculate(){
-    let input = document.getElementById("inputdata").ariaValueMax;
-    letdata = input.split(",").map(Number);
-    DataTransfer.sort((a, b) => a - b);
-
-    //Mean
-    let sum = 0;
-
-    for (let i = 0; i < DataTransfer.length; i++) {
-        sum += data[i];
+    if (!input) {
+        results.mean.textContent = "Please enter some numbers.";
+        results.median.textContent = "";
+        results.mode.textContent = "";
+        results.range.textContent = "";
+        return;
     }
 
-    let mean = sum / data.length
-
-    //Median
-    let median;
-
-    if (data.length % 2 == 0) {
-        median = (data[data.length / 2 - 1] +
-data[data.length / 2]) / 2;
-    } else {
-        median = data[Math.floor(data.length / 2)];
+    const data = input.split(",").map(value => Number(value.trim()));
+    if (data.some(number => !Number.isFinite(number))) {
+        results.mean.textContent = "Please enter valid numbers separated by commas.";
+        results.median.textContent = "";
+        results.mode.textContent = "";
+        results.range.textContent = "";
+        return;
     }
 
-    //Mode
-    let frequencies = {};
+    data.sort((a, b) => a - b);
 
-    for (let i = 0; i < data.length; i++) {
-        let number = data[i];
+    const sum = data.reduce((total, number) => total + number, 0);
+    const mean = sum / data.length;
 
-        if (frequencies[number]) {
-            frequencies[number]++;
-        } else {
-            frequencies[number] = 1;
-        }
+    const middle = Math.floor(data.length / 2);
+    const median = data.length % 2 === 0
+        ? (data[middle - 1] + data[middle]) / 2
+        : data[middle];
+
+    const frequencies = new Map();
+    for (const number of data) {
+        frequencies.set(number, (frequencies.get(number) || 0) + 1);
     }
+    const highestFrequency = Math.max(...frequencies.values());
+    const modes = [...frequencies]
+        .filter(([, frequency]) => frequency === highestFrequency)
+        .map(([number]) => number);
+    const mode = highestFrequency === 1 ? "No mode" : modes.join(", ");
 
-    let highestFrequency = 
-Math.max(...Object.values(frequencies));
+    const range = data[data.length - 1] - data[0];
 
-    let mode = Object.keys(frequencies)
-        .filter(number => frequencies[number] ===
-highestFrequency);
-    
-    if (highestFrequency === 1) {
-        mode = "No Mode";
-    } else {
-        mode = mode.join(", ")
-    }
-
-    //Range
-    let range = data[data.length - 1] - data[0];
-
-    //Actually show the results
-    document.getElementById("mean").textContent = mean;
-    document.getElementById("median").textContent = median;
-    document.getElementById("mode").textContent = mode;
-    document.getElementById('range').textContent = range;
+    results.mean.textContent = mean;
+    results.median.textContent = median;
+    results.mode.textContent = mode;
+    results.range.textContent = range;
 }
