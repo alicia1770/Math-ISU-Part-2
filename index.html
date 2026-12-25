@@ -20,48 +20,66 @@
 
     </header>
     
-    <main>
+    <main class="calculator">
 
         <!--Left side-->
         <div class="leftcolumn">
-
             <section class="card">
                 <h4>1. Enter your data</h4>
                 <p>(Please enter numbers separated by commas)</p>
                 <textarea id="inputdata" cols="40" rows="3"></textarea>
-                <br> <br>
                 <button onclick="startcalculate()" class="calculatebutton">Confirm</button>
             </section>
             
-            <!--Results-->
+            <!--Measure of Central Tendency-->
             <section class="card">
                  <h4>2. Measure of Central Tendency</h4>
                 <div id="results" class="resultgrid">
-                    <p>
-                        <div class="resultbox">
-                            Mean: <span id="mean"></span>
-                        </div>
-                        <div class="resultbox">
-                            Median: <span id="median"></span>
-                        </div>
-                        <div class="resultbox">
-                            Mode: <span id="mode"></span>
-                        </div>
-                        <div class="resultbox">
-                            Range: <span id="range"></span>
-                        </div>
-                    </p>
+                    <div class="resultbox">
+                        <p>Mean</p>
+                        <span id="mean"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>Median</p>
+                        <span id="median"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>Mode</p>
+                        <span id="mode"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>Range</p>
+                        <span id="range"></span>
+                    </div>
                 </div>
             </section>
-
         </div>
 
         <!--Right side-->
         <div class="rightcolumn">
-            <h4>3. Box Plot</h4>
-            <div id="boxplot"></div>
+            <!--Box Plot-->
+            <section class="card">
+                <h4>3. Box Plot</h4>
+                <div id="boxplot"></div>
+            </section>
 
-            <h4>4. Scatter Plot</h4>
+            <!--Scatter Plot-->
+            <section class="card">
+                <h4>4. Scatter Plot</h4>
+
+                <p>(Enter your x values separated by commas)</p>
+                <textarea cols="30" rows="4" id="xdata"></textarea>
+
+                <p>(Enter your y values separated by commas)</p>
+                <textarea cols="30" rows="4" id="ydata"></textarea>
+                <br>
+                <button onclick="createscatter" class="calculatebutton">Create</button>
+
+                <div id="scatterplot"></div>
+            </section>
         </div>
 
     </main>
