@@ -1,3 +1,5 @@
+
+<!--TABBED INTERFACE 👱‍♀️👸👱‍♂️-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,31 +8,66 @@
     <title>Statistics Calculator</title>
     <link rel="stylesheet" href="style.css"> <!--Connect to css file-->
 </head>
+
 <!--This thing to write notes-->
+
 <body>
-    <h3>Statistics Calculator</h3>
-    <p>Input your own data and get calculations and graphs!</p>
-    <br>
-    <br>
-    <h4>1. Enter your data</h4>
-    <p>(Please enter numbers separated by commas)</p>
-    <textarea id="inputdata" cols="40" rows="3"></textarea>
-    <br> <br>
-    <button onclick="startcalculate" class="calculatebutton">Confirm</button>
 
-    <!--Results-->
-    <h4>2. Measure of Central Tendency</h4>
-    <div id="results">
-    <p> Mean: <span id="mean"></span>
-        Median: <span id="median"></span>
-        Mode: <span id="mode"></span>
-        Range: <span id="range"></span>
-    </p>
-    </div>
+    <header>
+
+        <h3>Statistics Calculator</h3>
+        <p>Input your own data and get calculations and graphs!</p>
+
+    </header>
     
-    <h4>3. Box Plot</h4>
+    <main>
 
-    <h4>4. Scatter Plot</h4>
+        <!--Left side-->
+        <div class="leftcolumn">
+
+            <section class="card">
+                <h4>1. Enter your data</h4>
+                <p>(Please enter numbers separated by commas)</p>
+                <textarea id="inputdata" cols="40" rows="3"></textarea>
+                <br> <br>
+                <button onclick="startcalculate()" class="calculatebutton">Confirm</button>
+            </section>
+            
+            <!--Results-->
+            <section class="card">
+                 <h4>2. Measure of Central Tendency</h4>
+                <div id="results" class="resultgrid">
+                    <p>
+                        <div class="resultbox">
+                            Mean: <span id="mean"></span>
+                        </div>
+                        <div class="resultbox">
+                            Median: <span id="median"></span>
+                        </div>
+                        <div class="resultbox">
+                            Mode: <span id="mode"></span>
+                        </div>
+                        <div class="resultbox">
+                            Range: <span id="range"></span>
+                        </div>
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!--Right side-->
+        <div class="rightcolumn">
+            <h4>3. Box Plot</h4>
+            <div id="boxplot"></div>
+
+            <h4>4. Scatter Plot</h4>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script> <!--Plotly link for box plot-->
     <script src="script.js"></script> <!--Connect to js file-->
+
 </body>
 </html>
