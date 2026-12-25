@@ -1,3 +1,4 @@
+
 function startcalculate() {
     const input = document.getElementById("inputdata").value.trim();
     const results = {
@@ -50,4 +51,32 @@ function startcalculate() {
     results.median.textContent = median;
     results.mode.textContent = mode;
     results.range.textContent = range;
+
+    //BOX PLOT
+    let trace1 = {
+        x: data,
+        type: "box",
+        name: "Your Data"
+    };
+
+    let boxData = [trace1];
+
+    let layout = {
+        title: {
+            text: "Box and Whisker Plot"
+        }
+    };
+
+    Plotly.newPlot("boxplot", [{
+        x: data, //x for horizontal plot, y for vertical plot
+        type: "box",
+        name: "Data",
+        boxpoints: "all"
+    }], {
+        title: "Box Plot",
+        yaxis: { title: "Value" },
+        showlegend: false
+    }, {
+        responsive: true
+    });
 }
