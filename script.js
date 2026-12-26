@@ -1,5 +1,6 @@
 
 function startcalculate() {
+    //Mean, median, mode, range
     const input = document.getElementById("inputdata").value.trim();
     const results = {
         mean: document.getElementById("mean"),
@@ -9,7 +10,7 @@ function startcalculate() {
     };
 
     if (!input) {
-        results.mean.textContent = "Please enter some numbers.";
+        results.mean.textContent = "No numbers found :("; //Make this an alert? (pop ups)
         results.median.textContent = "";
         results.mode.textContent = "";
         results.range.textContent = "";
@@ -18,7 +19,7 @@ function startcalculate() {
 
     const data = input.split(",").map(value => Number(value.trim()));
     if (data.some(number => !Number.isFinite(number))) {
-        results.mean.textContent = "Please enter valid numbers separated by commas.";
+        results.mean.textContent = "Please enter valid numbers separated by commas";
         results.median.textContent = "";
         results.mode.textContent = "";
         results.range.textContent = "";
@@ -79,4 +80,101 @@ function startcalculate() {
     }, {
         responsive: true
     });
+}
+
+//SCATTER PLOT
+function createscatter() {
+    let xinput = document.getElementById("xdata").value;
+    let yinput = document.getElementById("ydata").value;
+
+    let xvalues = xinput.split(", ").map(value => Number(value.trim()));
+    let yvalues = yinput.split(", ").map(value => Number(value.trim()));
+
+    if (
+        xinput.trim() == "" ||
+        yinput.trim() == "" ||
+        xvalues.some(value => !Number.isFinite(value)) ||
+        yvalues.some(value => !Number.isFinite(value))
+    ) {
+        alert("Please enter valid numbers seperated by commas");
+        return;
+    }
+
+    if (xvalues.length !== yvalues.length || xvalues.length < 2) {
+        alert("Please enter at least 2 pairs of coordinates with the same amount of x and y values")
+        return;
+    }
+
+    let xmean = xvalues.reduce((a, b) => a + b, 0) / xvalues.length;
+    let ymean = yvalues.reduce((a, b) => a + b, 0) / yvalues.length;
+
+    let numerator = 0;
+    let xsum = 0;
+    let ysum = 0;
+
+    for (let i = 0; i < svalues.length; i++) {
+        let xdiff = xvlaues[i] - xmean;
+        let ydiff = yvalues[i] - ymean;
+
+        numerator += xdiff * ydiff;
+        xsum += xdiff **2;
+        ysum += ydiff ** 2;
+    }
+/*
+    if (xsum == 0) {
+        alert ("Your x values ")
+    } */
+
+    //Correlation Coefficient
+    let correlation = ysum == 0
+        ? null
+        : numerator / Math.sqrt(xsum * ysum);
+
+    document.getElementById("correlation").textContent = 
+        correlation === null ? "Undefined" : correlation.toFixed(3);
+
+    //Line of best fit
+    let slope = numerator / xsum;
+    let intercept = ymean - slope * xmean;
+
+    let sign = intercept >= 0 ? "+" : "-";
+
+    document.getElementById("equation").textContent = 
+        `y = ${slope.toFixed(2)}x ${sign} ${Math.abs(intercept).toFixed(2)}`;
+
+    //Actually making the scatter plor
+    letscattertrace = {
+        x: xvalues,
+        y: yvalues,
+        mode: "markers",
+        type: "scatter",
+        name: "Data"
+    };
+
+    let xmin = Math.min(...xvalues);
+    let xmax = Math.max(...xvalues);
+
+    let linetrace = {
+        x: [xmin, xmax],
+        y: [
+            slope * xmin + intercept,
+            slope * xmax + intercept
+        ],
+        mode: "lines",
+        type: "scatter",
+        name: "Line of Best Fit"
+    };
+
+    let scatterData = [scattertrace, linetrace];
+
+    let layout = {
+        title: {text: "Scatter Plot"},
+        xaxis: {title: {text: "X Axis"}},
+        yaxis: {title: {text: "Y Axis"}}
+    };
+
+    Plotly,newPlot("scatterplot", scatterData, layout, {
+        responsive: true
+    });
+
 }
