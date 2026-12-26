@@ -16,7 +16,8 @@
     <header>
 
         <h3>Statistics Calculator</h3>
-        <p>Input your own data and get calculations and graphs!</p>
+        <p>Input your own data and get calculations and graphs! </p>
+        <p>Powered by: Me, Plotly.com</p>
 
     </header>
     
@@ -76,7 +77,19 @@
                 <p>(Enter your y values separated by commas)</p>
                 <textarea cols="30" rows="4" id="ydata"></textarea>
                 <br>
-                <button onclick="createscatter" class="calculatebutton">Create</button>
+                <button onclick="createscatter()" class="calculatebutton">Create</button>
+                
+                <div class="scatterresults">
+                    <div class="resultbox">
+                        <p>Correlation Coefficient</p>
+                        <span id="correlation"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>Line of Best Fit</p>
+                        <span id="equation"></span>
+                    </div>
+                </div>
 
                 <div id="scatterplot"></div>
             </section>
