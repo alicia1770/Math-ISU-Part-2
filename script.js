@@ -1,6 +1,7 @@
 
 function startcalculate() {
-    //Mean, median, mode, range
+    //Mean, median, mode, range, first/third quartile, interquartile range
+
     const input = document.getElementById("inputdata").value.trim();
     const results = {
         mean: document.getElementById("mean"),
@@ -36,6 +37,24 @@ function startcalculate() {
         ? (data[middle - 1] + data[middle]) / 2
         : data[middle];
 
+    let lowerhalf = data.slice(0, middle);
+    let upperhalf = data.slice(data.length % 2 === 0? middle : middle +1);
+
+    function findmedian(numbers) {
+        let mid = Math.floor(numbers.length / 2);
+
+        if (numbers.length % 2 === 0) {
+            return (numbers[mid-1] + numbers[mid]) / 2;
+        } else {
+            return numbers[mid];
+        }
+    }
+
+    let q1 = data.length === 1 ? data[0] : findmedian(lowerhalf);
+    let q3 = data.length === 1 ? data[0] : findmedian(upperhalf)
+
+    let interquartiler = q3-q1;
+
     const frequencies = new Map();
     for (const number of data) {
         frequencies.set(number, (frequencies.get(number) || 0) + 1);
@@ -52,6 +71,9 @@ function startcalculate() {
     results.median.textContent = median;
     results.mode.textContent = mode;
     results.range.textContent = range;
+    document.getElementById("q1").textContent = q1;
+    document.getElementById("q3").textContent = q3;
+    document.getElementById("interquartiler").textContent = interquartiler
 
     //BOX PLOT
     let trace1 = {
@@ -72,7 +94,8 @@ function startcalculate() {
         x: data, //x for horizontal plot, y for vertical plot
         type: "box",
         name: "Data",
-        boxpoints: "all"
+        boxpoints: "all",
+        quartilemethod: "exclusive"
     }], {
         title: "Box Plot",
         yaxis: { title: "Value" },
@@ -87,8 +110,8 @@ function createscatter() {
     let xinput = document.getElementById("xdata").value;
     let yinput = document.getElementById("ydata").value;
 
-    let xvalues = xinput.split(", ").map(value => Number(value.trim()));
-    let yvalues = yinput.split(", ").map(value => Number(value.trim()));
+    let xvalues = xinput.split(",").map(value => Number(value.trim()));
+    let yvalues = yinput.split(",").map(value => Number(value.trim()));
 
     if (
         xinput.trim() == "" ||
@@ -112,8 +135,8 @@ function createscatter() {
     let xsum = 0;
     let ysum = 0;
 
-    for (let i = 0; i < svalues.length; i++) {
-        let xdiff = xvlaues[i] - xmean;
+    for (let i = 0; i < xvalues.length; i++) {
+        let xdiff = xvalues[i] - xmean;
         let ydiff = yvalues[i] - ymean;
 
         numerator += xdiff * ydiff;
@@ -126,7 +149,7 @@ function createscatter() {
     } */
 
     //Correlation Coefficient
-    let correlation = ysum == 0
+    let correlation = xsum == 0 || ysum == 0
         ? null
         : numerator / Math.sqrt(xsum * ysum);
 
@@ -134,16 +157,22 @@ function createscatter() {
         correlation === null ? "Undefined" : correlation.toFixed(3);
 
     //Line of best fit
-    let slope = numerator / xsum;
-    let intercept = ymean - slope * xmean;
+    let slope;
+    let intercept;
+    let equation = "Undefined";
 
-    let sign = intercept >= 0 ? "+" : "-";
+    if (xsum != 0) {
+        slope = numerator / xsum;
+        intercept = ymean - slope * xmean;
 
-    document.getElementById("equation").textContent = 
-        `y = ${slope.toFixed(2)}x ${sign} ${Math.abs(intercept).toFixed(2)}`;
+        let sign = intercept >= 0 ? "+" : "-";
+        equation = `y = ${slope.toFixed(2)}x ${sign} ${Math.abs(intercept).toFixed(2)}`;
+    }
+
+    document.getElementById("equation").textContent = equation;
 
     //Actually making the scatter plor
-    letscattertrace = {
+    let scattertrace = {
         x: xvalues,
         y: yvalues,
         mode: "markers",
@@ -151,21 +180,25 @@ function createscatter() {
         name: "Data"
     };
 
-    let xmin = Math.min(...xvalues);
-    let xmax = Math.max(...xvalues);
+    let scatterData = [scattertrace];
 
-    let linetrace = {
-        x: [xmin, xmax],
-        y: [
-            slope * xmin + intercept,
-            slope * xmax + intercept
-        ],
-        mode: "lines",
-        type: "scatter",
-        name: "Line of Best Fit"
-    };
+    if (xsum != 0) {
+        let xmin = Math.min(...xvalues);
+        let xmax = Math.max(...xvalues);
 
-    let scatterData = [scattertrace, linetrace];
+        let linetrace = {
+            x: [xmin, xmax],
+            y: [
+                slope * xmin + intercept,
+                slope * xmax + intercept
+            ],
+            mode: "lines",
+            type: "scatter",
+            name: "Line of Best Fit"
+        };
+
+        scatterData.push(linetrace);
+    }
 
     let layout = {
         title: {text: "Scatter Plot"},
@@ -173,8 +206,22 @@ function createscatter() {
         yaxis: {title: {text: "Y Axis"}}
     };
 
-    Plotly,newPlot("scatterplot", scatterData, layout, {
+    Plotly.newPlot("scatterplot", scatterData, layout, {
         responsive: true
     });
 
 }
+
+//CAPYBARA
+
+const capybaraImages = [
+    "Capybara1-Photoroom.png",
+    "Capybara2-Photoroom.png"
+];
+
+let currentCapybara = 0;
+
+document.getElementById("capybara").addEventListener("click", function() {
+    currentCapybara = 1 - currentCapybara;
+    this.src = capybaraImages[currentCapybara];
+});
