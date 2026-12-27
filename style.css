@@ -144,3 +144,30 @@ header p {
 .scatterresults .resultbox p {
     margin: 0 0 10px 0;
 }
+
+
+/*Capybara design!*/
+.capybara1 {
+    width: 100%;
+    max-width: 60px;
+    height: auto;
+    min-width: 0;
+    justify-self: center;
+    align-self: center;
+}
+
+.capybara1 img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.capybara1:hover{
+    cursor: pointer;
+}
+
+.capybara1:active{
+    transform: scale(0.8);
+}
