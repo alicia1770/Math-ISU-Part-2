@@ -1,5 +1,4 @@
 
-<!--TABBED INTERFACE 👱‍♀️👸👱‍♂️-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +16,7 @@
 
         <h3>Statistics Calculator</h3>
         <p>Input your own data and get calculations and graphs! </p>
-        <p>Powered by: Me, Plotly.com</p>
+        <p>Credits: Me, Plotly.com</p>
 
     </header>
     
@@ -29,12 +28,12 @@
                 <h4>1. Enter your data</h4>
                 <p>(Please enter numbers separated by commas)</p>
                 <textarea id="inputdata" cols="40" rows="3"></textarea>
-                <button onclick="startcalculate()" class="calculatebutton">Confirm</button>
+                <button onclick="startcalculate()" class="calculatebutton" title="Confirm!">Confirm</button>
             </section>
             
             <!--Measure of Central Tendency-->
             <section class="card">
-                 <h4>2. Measure of Central Tendency</h4>
+                 <h4>2. Measure of Central Tendency & Spread</h4>
                 <div id="results" class="resultgrid">
                     <div class="resultbox">
                         <p>Mean</p>
@@ -54,6 +53,25 @@
                     <div class="resultbox">
                         <p>Range</p>
                         <span id="range"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>First Quartile</p>
+                        <span id="q1"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>Third Quartile</p>
+                        <span id="q3"></span>
+                    </div>
+
+                    <div class="resultbox">
+                        <p>Interquartile Range</p>
+                        <span id="interquartiler"></span>
+                    </div>
+
+                    <div class="capybara1">
+                        <img id="capybara" src="Capybara1-Photoroom.png" title="Click me!"> <!--NEXT STEP ADD CUTE THINGY AND ANIMATE STUFF ETC IDK MAKE IT TUFF-->
                     </div>
                 </div>
             </section>
@@ -77,7 +95,7 @@
                 <p>(Enter your y values separated by commas)</p>
                 <textarea cols="30" rows="4" id="ydata"></textarea>
                 <br>
-                <button onclick="createscatter()" class="calculatebutton">Create</button>
+                <button onclick="createscatter()" class="calculatebutton" title="Create!">Create</button>
                 
                 <div class="scatterresults">
                     <div class="resultbox">
