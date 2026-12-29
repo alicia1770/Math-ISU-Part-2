@@ -61,6 +61,13 @@ function startcalculate() {
 
     const range = data[data.length - 1] - data[0];
 
+    let lowerfence = q1 - (1.5 * interquartiler);
+    let upperfence = q3 + (1.5 * interquartiler);
+
+    let outlier = data.filter (number =>
+        number < lowerfence || number > upperfence
+    );
+
     results.mean.textContent = mean;
     results.median.textContent = median;
     results.mode.textContent = mode;
@@ -68,6 +75,8 @@ function startcalculate() {
     document.getElementById("q1").textContent = q1;
     document.getElementById("q3").textContent = q3;
     document.getElementById("interquartiler").textContent = interquartiler
+    document.getElementById("outliers").textContent =
+        outlier.length === 0? "None" : outlier.join(", ")
 
     //BOX PLOT
     let trace1 = {
@@ -92,7 +101,7 @@ function startcalculate() {
         quartilemethod: "exclusive"
     }], {
         title: "Box Plot",
-        yaxis: { title: "Value" },
+        xaxis: { title: "Value" }, //xaxis for horizontal plot, y for vertical
         showlegend: false
     }, {
         responsive: true
@@ -150,7 +159,7 @@ function createscatter() {
     let correlationtype;
 
     if (correlation === null) {
-        correlationtype = "None";
+        correlationtype = "Undefined";
     } else if ( correlation > 0) {
         correlationtype = "Positive";
     } else if (correlation < 0) {
