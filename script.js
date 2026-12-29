@@ -220,6 +220,27 @@ function createscatter() {
 //CAPYBARA
 
 const capybaraImages = [
-    "Capybara1-Photoroom.png",
+    "Capybara3-Photoroom.png",
     "Capybara2-Photoroom.png"
-]
+];
+
+const jumpscareImage = "Capybara1-Photoroom.png";
+
+let currentcapybara = 0;
+let clickcount = 0;
+
+document.getElementById("capybara").addEventListener("click", function() {
+    clickcount++;
+    //Jumpscare
+    if (clickcount === 5) {
+        this.src = jumpscareImage;
+        this.classList.add("jumpscare");
+        currentcapybara = 1;
+        setTimeout(() => this.classList.remove("jumpscare"), 200);
+        return;
+    }
+
+    //Normal click
+    currentcapybara = 1 - currentcapybara;
+    this.src = capybaraImages[currentcapybara];
+});
