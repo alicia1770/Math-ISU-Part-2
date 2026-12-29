@@ -38,6 +38,8 @@ header p {
     border-color: rgb(82, 95, 82);
     border-radius: 8px;
     margin-top: 12px;
+    font-weight: bold;
+
 }
 
 /*Confirm button animation*/
@@ -47,7 +49,7 @@ header p {
 }
 
 .calculatebutton:active {
-    transform: scale(0.98);
+    transform: scale(0.9);
 }
 
 /*Calculator layout*/
