@@ -111,6 +111,21 @@ header p {
     margin: 0 0 8px 0;
 }
 
+.interquartilebox {
+    grid-column: 1;
+    grid-row: 4;
+}
+
+.outlierbox {
+    grid-column: 1 / -1;
+    grid-row: 5;
+}
+
+.capybara1 {
+    grid-column: 2;
+    grid-row: 4;
+}
+
 /*Keep the layout readable on smaller screens*/
 @media (max-width: 750px) {
     .calculator {
