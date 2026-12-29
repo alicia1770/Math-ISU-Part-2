@@ -11,19 +11,13 @@ function startcalculate() {
     };
 
     if (!input) {
-        results.mean.textContent = "No numbers found :("; //Make this an alert? (pop ups)
-        results.median.textContent = "";
-        results.mode.textContent = "";
-        results.range.textContent = "";
+        alert("No numbers found :(");
         return;
     }
 
     const data = input.split(",").map(value => Number(value.trim()));
     if (data.some(number => !Number.isFinite(number))) {
-        results.mean.textContent = "Please enter valid numbers separated by commas";
-        results.median.textContent = "";
-        results.mode.textContent = "";
-        results.range.textContent = "";
+        alert("Please enter valid numbers separated by commas");
         return;
     }
 
@@ -143,10 +137,6 @@ function createscatter() {
         xsum += xdiff **2;
         ysum += ydiff ** 2;
     }
-/*
-    if (xsum == 0) {
-        alert ("Your x values ")
-    } */
 
     //Correlation Coefficient
     let correlation = xsum == 0 || ysum == 0
@@ -155,6 +145,21 @@ function createscatter() {
 
     document.getElementById("correlation").textContent = 
         correlation === null ? "Undefined" : correlation.toFixed(3);
+
+    //Correlation type
+    let correlationtype;
+
+    if (correlation === null) {
+        correlationtype = "None";
+    } else if ( correlation > 0) {
+        correlationtype = "Positive";
+    } else if (correlation < 0) {
+        correlationtype = "Negative";
+    } else {
+        correlationtype = "No linear correlation";
+    }
+
+    document.getElementById("correlationtype").textContent = correlationtype;
 
     //Line of best fit
     let slope;
@@ -217,11 +222,4 @@ function createscatter() {
 const capybaraImages = [
     "Capybara1-Photoroom.png",
     "Capybara2-Photoroom.png"
-];
-
-let currentCapybara = 0;
-
-document.getElementById("capybara").addEventListener("click", function() {
-    currentCapybara = 1 - currentCapybara;
-    this.src = capybaraImages[currentCapybara];
-});
+]
