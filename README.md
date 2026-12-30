@@ -16,6 +16,7 @@ ChatGPT - Help with creating/importing customized graphs from plotly.com
 
 
 
+<img width="1584" height="1760" alt="image" src="https://github.com/user-attachments/assets/36acb0e4-edb9-4c30-9e43-6a398e63b278" />
 
 
 
